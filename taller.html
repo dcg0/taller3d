@@ -1217,6 +1217,7 @@ function buildRojo(){
 
   /* escáner OBD-II con LED */
   const obd=new THREE.Group();
+  obd.userData.isObdScanner=true;
   obd.add(box(1,.75,.6,darkMetal())); obd.children[0].position.y=.37;
   const dev=box(.4,.12,.24,new THREE.MeshStandardMaterial({color:0x14161f,roughness:.4,metalness:.6})); dev.position.y=.81; obd.add(dev);
   const obdLed=new THREE.Mesh(new THREE.CircleGeometry(.03,8),new THREE.MeshBasicMaterial({color:0x30ff70}));
@@ -1734,7 +1735,7 @@ const zones=[], zoneDyn=[], zoneInter=[];
 /* Balanceo sincronizado con el motor y la vibración de las ruedas del bocho. */
 {
   const red=zones[1],wheelGroups=[];let carGroup=null;
-  red.traverse(o=>{if(o.isGroup&&o.children.some(c=>c.isMesh&&c.geometry?.type==='TorusGeometry'&&c.geometry.parameters?.radius>.25&&c.geometry.parameters?.radius<.32)){o.userData.rollSign=Math.sin(o.rotation.y)>=0?1:-1;wheelGroups.push(o);}if(o.isGroup&&o.children.some(c=>c.isMesh&&c.geometry&&c.geometry.type==='BufferGeometry'&&c.geometry.attributes.position&&c.geometry.attributes.position.count>500))carGroup=o;});
+  red.traverse(o=>{if(o.isGroup&&!o.userData.isObdScanner&&o.children.some(c=>c.isMesh&&c.geometry?.type==='TorusGeometry'&&c.geometry.parameters?.radius>.25&&c.geometry.parameters?.radius<.32)){o.userData.rollSign=Math.sin(o.rotation.y)>=0?1:-1;wheelGroups.push(o);}if(o.isGroup&&o.children.some(c=>c.isMesh&&c.geometry&&c.geometry.type==='BufferGeometry'&&c.geometry.attributes.position&&c.geometry.attributes.position.count>500))carGroup=o;});
   if(carGroup||wheelGroups.length)zoneDyn[1].push((t,dt)=>{if(carGroup){carGroup.position.y=.09+.010*Math.sin(t*22)+.003*Math.sin(t*44);carGroup.rotation.z=.004*Math.sin(t*22);carGroup.rotation.x=.0025*Math.cos(t*22);}wheelGroups.forEach((w,i)=>{w.rotateZ(dt*w.userData.rollSign*(6.2+.12*Math.sin(t*2+i)));w.position.y=.38+.008*Math.sin(t*22+i*Math.PI);});});
 }
 
