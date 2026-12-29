@@ -21,3 +21,4 @@ Abre el archivo `index.html` en tu navegador.
 
 ---
 ⚠️ Nota: Los modelos grandes de IA no se guardan aquí, el script los descarga automáticamente en tu equipo. Consulta [`SECURITY.md`](SECURITY.md) antes de publicar cambios.
+> **Nota:** el `.gitignore` de este repositorio sigue el estándar universal de DC-LAB, adaptado a este proyecto conservando sus reglas específicas.
